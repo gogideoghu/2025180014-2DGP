@@ -19,8 +19,6 @@ FRAMES_PER_ACTION = 10
 
 MIN_X, MAX_X = 800, 1600  # 좀비가 오가는 구간
 
-sizex = 200
-sizey = 200
 
 class Zombie:
     images = None
@@ -50,9 +48,9 @@ class Zombie:
     def draw(self):
         image = Zombie.images['Walk'][int(self.frame)]
         if self.dir < 0:
-            image.composite_draw(0, 'h', self.x, self.y, sizex, sizey)
+            image.composite_draw(0, 'h', self.x, self.y, 200, 200)
         else:
-            image.draw(self.x, self.y, sizex, sizey)
+            image.draw(self.x, self.y, 200, 200)
         draw_rectangle(*self.get_bb())
 
     def get_bb(self):
@@ -61,6 +59,3 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'boy:zombie':
             close_canvas()
-        elif group == 'ball:zombie':
-            return
-
