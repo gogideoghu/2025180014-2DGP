@@ -20,7 +20,7 @@ FRAMES_PER_ACTION = 10
 MIN_X, MAX_X = 800, 1600  # 좀비가 오가는 구간
 
 sizex = 200
-sizey = 100
+sizey = 200
 
 class Zombie:
     images = None
