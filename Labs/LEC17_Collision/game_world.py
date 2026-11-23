@@ -1,5 +1,4 @@
 world = [[], [], []]  # 0: 배경, 1: 오브젝트, 2: UI
-collision_pairs = {}
 
 def add_object(o, depth=1):
     world[depth].append(o)
@@ -13,6 +12,7 @@ def remove_object(o):
             layer.remove(o)
             remove_collision_object(o)
             return
+    raise ValueError('Cannot delete non existing object')
 
 def update():
     for layer in world:
@@ -30,32 +30,6 @@ def render():
 def clear():
     for layer in world:
         layer.clear()
-    collision_pairs.clear()
-
-
-def add_collision_pair(group, a, b):
-    if group not in collision_pairs:
-        collision_pairs[group] = [[], []]
-    if a is not None and a not in collision_pairs[group][0]:
-        collision_pairs[group][0].append(a)
-    if b is not None and b not in collision_pairs[group][1]:
-        collision_pairs[group][1].append(b)
-
-
-def remove_collision_object(o):
-    for pairs in collision_pairs.values():
-        for objects in pairs:
-            if o in objects:
-                objects.remove(o)
-
-
-def handle_collisions():
-    for group, pairs in collision_pairs.items():
-        for a in pairs[0][:]:
-            for b in pairs[1][:]:
-                if collide(a, b):
-                    a.handle_collision(group, b)
-                    b.handle_collision(group, a)
 
 def collide(a, b):
     left_a, bottom_a, right_a, top_a = a.get_bb()
@@ -65,3 +39,30 @@ def collide(a, b):
     if top_a < bottom_b: return False
     if bottom_a > top_b: return False
     return True
+
+collision_pairs = {}
+
+def add_collision_pair(group,a,b):
+    if group not in collision_pairs:
+        collision_pairs[group] = ([], [])
+    if a:
+        collision_pairs[group][0].append(a)
+    if b:
+        collision_pairs[group][1].append(b)
+
+def handle_collisions():
+    for group, pairs in collision_pairs.items():
+        for a in pairs[0]:
+            for b in pairs[1]:
+                if collide(a, b):
+                    a.handle_collision(group, b)
+                    b.handle_collision(group, a)
+
+
+def remove_collision_object(o):
+    for pairs in collision_pairs.values():
+        if o in pairs[0]:
+            pairs[0].remove(o)
+        if o in pairs[1]:
+            pairs[1].remove(o)
+
