@@ -8,6 +8,8 @@ from zombie import Zombie
 import random
 
 boy = None
+balls = []
+zombies = []
 
 
 def handle_events():
@@ -25,13 +27,25 @@ def handle_events():
 
 
 def init():
-    global boy
+    global boy, balls, zombies
 
     boy = Boy()
-    game_world.add_oject(boy)
+    game_world.add_object(boy)
 
     grass = Grass()
-    game_world.add_oject(grass, 0)
+    game_world.add_object(grass, 0)
+
+    balls = [Ball(random.randint(100, 1500), 60, 0) for _ in range(30)]
+    game_world.add_objects(balls, 1)
+
+    zombies = [Zombie() for _ in range(4)]
+    game_world.add_objects(zombies, 1)
+
+    game_world.add_collision_pair('boy:ball', boy, None)
+    game_world.add_collision_pair('grass:ball', grass, None)
+    for ball in balls:
+        game_world.add_collision_pair('boy:ball', None, ball)
+        game_world.add_collision_pair('grass:ball', None, ball)
 
 
 def pause():
@@ -43,13 +57,16 @@ def resume():
 
 
 def finish():
-    global boy
+    global boy, balls, zombies
     game_world.clear()
     boy = None
+    balls = []
+    zombies = []
 
 
 def update():
     game_world.update()
+    game_world.handle_collisions()
 
 def render():
     clear_canvas()

@@ -1,4 +1,4 @@
-from pico2d import get_canvas_width, load_image
+from pico2d import draw_rectangle, get_canvas_width, load_image
 
 import game_world
 import game_framework
@@ -31,10 +31,22 @@ class Ball:
         self.x += self.velocity_x * dt
         self.y += self.velocity_y * dt - 0.5 * GRAVITY * dt ** 2
         self.velocity_y -= GRAVITY * dt
-        if (self.x < -self.radius or self.x > get_canvas_width() + self.radius
-                or self.y - self.radius <= GROUND_Y):
+        if self.x < -self.radius or self.x > get_canvas_width() + self.radius:
             game_world.remove_object(self)
 
     def draw(self):
         self.image.draw(self.x, self.y)
+        draw_rectangle(*self.get_bb())
+
+    def get_bb(self):
+        return (self.x - self.radius, self.y - self.radius,
+                self.x + self.radius, self.y + self.radius)
+
+    def handle_collision(self, group, other):
+        if group == 'boy:ball':
+            game_world.remove_object(self)
+        elif group == 'grass:ball':
+            self.stopped = True
+            self.velocity_x = 0
+            self.velocity_y = 0
 
