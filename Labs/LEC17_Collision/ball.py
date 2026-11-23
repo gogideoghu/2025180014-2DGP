@@ -9,6 +9,7 @@ LAUNCH_SPEED_Y = 300.0
 GRAVITY = 9.8 * (10.0 / 0.3)  # 9.8 m/s²를 픽셀/s²로 변환
 GROUND_Y = 40
 
+Ball_stopped = True
 
 class Ball:
     images = {}
@@ -26,8 +27,10 @@ class Ball:
 
     def update(self):
         if self.stopped:
+            Ball_stopped = True
             return
         dt = game_framework.frame_time
+        Ball_stopped = False
         self.x += self.velocity_x * dt
         self.y += self.velocity_y * dt - 0.5 * GRAVITY * dt ** 2
         self.velocity_y -= GRAVITY * dt
@@ -46,5 +49,5 @@ class Ball:
             game_world.remove_object(self)
         if group == 'grass:ball':
             self.stopped = True
-        if group == 'ball:zombie':
-            game_world.remove_collision_object(self)
+        if group == 'ball:zombie' and Ball_stopped == False:
+            game_world.remove_object(self)

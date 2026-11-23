@@ -146,6 +146,7 @@ class Boy:
         game_world.add_object(ball)
         game_world.add_collision_pair('boy:ball', None, ball)
         game_world.add_collision_pair('grass:ball', None, ball)
+        game_world.add_collision_pair('ball:zombie',ball,None)
 
     def pause(self):
         self.pressed_keys.clear()
