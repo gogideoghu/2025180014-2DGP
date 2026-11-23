@@ -61,6 +61,6 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'boy:zombie':
             close_canvas()
-        elif group == 'ball:zombie':
-            sizex = 100
-            sizey = 100
+        if group == 'ball:zombie':
+            game_world.remove_object(self)
+
