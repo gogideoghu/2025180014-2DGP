@@ -62,5 +62,5 @@ class Zombie:
         if group == 'boy:zombie':
             close_canvas()
         if group == 'ball:zombie':
-            game_world.remove_object(self)
+            print("urgh")
 
